@@ -24,8 +24,8 @@ public class SecurityConfig {
                 .anyRequest().authenticated()               // tout le reste : connecte obligatoire
             )
             // 2) AUTHENTIFICATION : comment l'utilisateur prouve qui il est ?
-            .formLogin(Customizer.withDefaults())   // formulaire /login (navigateur)
-            .httpBasic(Customizer.withDefaults());  // en-tete Authorization: Basic (curl, Postman...)
+            .formLogin(Customizer.withDefaults()) ;  // formulaire /login (navigateur)
+            //;  // en-tete Authorization: Basic (curl, Postman...)
 
         return http.build();
     }

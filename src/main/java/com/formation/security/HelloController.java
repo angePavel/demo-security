@@ -1,5 +1,7 @@
 package com.formation.security;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
 
@@ -38,5 +40,9 @@ public class HelloController {
                 "typePrincipal", authentication.getPrincipal().getClass().getSimpleName(),
                 "memeObjetQueLeHolder", authentication == depuisLeHolder
         );
+    }
+    @GetMapping("/public/time")
+    public LocalDateTime getTime (){
+        return LocalDateTime.now(ZoneId.systemDefault());
     }
 }
